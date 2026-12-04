@@ -1,0 +1,27 @@
+{
+  "name": "npm-collab-game",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mat-mat-mat-o2/npm-collab-game.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mat-mat-mat-o2/npm-collab-game/issues"
+  },
+  "homepage": "https://github.com/mat-mat-mat-o2/npm-collab-game#readme",
+  "devDependencies": {
+    "eslint": "10.16.0"
+  }
+}
