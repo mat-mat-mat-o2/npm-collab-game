@@ -10,7 +10,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
-    "type": "git",
+    "type": "module",
     "url": "git+https://github.com/mat-mat-mat-o2/npm-collab-game.git"
   },
   "keywords": [],
@@ -22,6 +22,8 @@
   },
   "homepage": "https://github.com/mat-mat-mat-o2/npm-collab-game#readme",
   "devDependencies": {
-    "eslint": "10.16.0"
+    "@types/node": "^24.19.4",
+    "eslint": "10.16.0",
+    "typescript": "^7.0.2"
   }
 }
