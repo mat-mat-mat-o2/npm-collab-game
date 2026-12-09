@@ -1,4 +1,4 @@
-import { Armor } from "./Armor";
+import { Armor } from "./armor.ts";
 
 class Creature{
     private id:number;
