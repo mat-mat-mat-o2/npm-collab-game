@@ -1,5 +1,5 @@
-import { Armor} from "./Armor";
-import { SPECIAL } from "./special";
+import { Armor} from "./armor.ts";
+import { SPECIAL } from "./special.ts";
 
 //Jetbrains mono
 
