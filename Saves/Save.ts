@@ -1,30 +1,33 @@
 import { writeFile } from "node:fs/promises";
 
-interface User {
+interface Test {
   id: number;
   name: string;
-  email: string;
 }
 
 async function saveJson<T>(filePath: string, data: T): Promise<void> {
-  const json = JSON.stringify(data, null, 2);
-
-  await writeFile(filePath, json, "utf-8");
+  try {
+    const json = JSON.stringify(data, null, 2);
+    await writeFile(filePath, json, "utf-8");
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
 }
 
-// Przykład użycia
-const users: User[] = [
+const tests: Test[] = [
   {
     id: 1,
-    name: "Jan",
-    email: "jan@example.com",
+    name: "test1",
   },
   {
     id: 2,
-    name: "Anna",
-    email: "anna@example.com",
+    name: "test2",
   },
 ];
-
-await saveJson("./data/users.json", users);
-console.log("udane");
+try {
+  await saveJson("./saves2/save.json", tests);
+  console.log("Succesful save");
+} catch (error) {
+  console.log("Failed save");
+}
