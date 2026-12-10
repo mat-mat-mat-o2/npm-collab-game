@@ -1,19 +1,15 @@
 import {Item} from "./item.ts";
 
-class Weapon extends Item{
-    private addDmg:number;
+export class Weapon extends Item{
+    private weaponDmg:number;
+    private atkSpeed:number;
+    private range:number;
     
-    constructor(id:number, name:string, addDmg:number){
+    constructor(id:number, name:string, weaponDmg:number, range:number, atkSPeed:number,){
         super(id, name);
-        this.addDmg=addDmg;
+        this.weaponDmg=weaponDmg;
+        this.range=range;
+        this.atkSpeed=atkSPeed;
     }
 }
 
-export class RangedWeapon extends Weapon{
-    private range:number;
-    
-    constructor(id:number, name:string, addDmg:number, range:number){
-        super(id, name, addDmg);
-        this.range=range;
-    }
-}
