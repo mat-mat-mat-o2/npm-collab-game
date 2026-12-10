@@ -1,37 +1,6 @@
-class item{
-    private id:number;
-    private name:string;
-    
-    constructor(id:number, name:string)
-    {
-        this.id=id;
-        this.name=name;
-    }
-}
+import {Item} from "./item.ts";
 
-class weapon extends item{
-    private addDmg:number;
-    
-    constructor(id:number, name:string, addDmg:number){
-        super(id, name);
-        this.addDmg=addDmg;
-    }
-}
-
-class rangedWeapon extends weapon{
-    private range:number;
-    
-    constructor(id:number, name:string, addDmg:number, range:number){
-        super(id, name, addDmg);
-        this.range=range;
-    }
-}
-
-class spell{
-    
-}
-
-class accessories extends item{
+class Accessories extends Item{
     private addHp:number;
     private addMana:number;
     private addDefense:number;
