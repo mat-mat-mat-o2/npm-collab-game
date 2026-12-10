@@ -5,10 +5,10 @@ interface Test {
   name: string;
 }
 
-async function saveJson<T>(filePath: string, data: T): Promise<void> {
+async function saveJson(data: Test[]): Promise<void> {
   try {
     const json = JSON.stringify(data, null, 2);
-    await writeFile(filePath, json, "utf-8");
+    await writeFile("./saves/save.json", json, "utf-8");
   } catch (error) {
     console.error(error);
     throw error;
@@ -26,7 +26,7 @@ const tests: Test[] = [
   },
 ];
 try {
-  await saveJson("./saves/save.json", tests);
+  await saveJson(tests);
   console.log("Succesful save");
 } catch (error) {
   console.log("Failed save");

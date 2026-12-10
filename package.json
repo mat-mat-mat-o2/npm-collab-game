@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "test_save": "node saves/save.ts"
+    "test_save": "node saves/save.ts",
+    "test_load": "node saves/load.ts"
   },
   "repository": {
     "type": "module",
