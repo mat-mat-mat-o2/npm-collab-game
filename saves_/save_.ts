@@ -26,7 +26,7 @@ const tests: Test[] = [
   },
 ];
 try {
-  await saveJson("./saves2/save.json", tests);
+  await saveJson("./saves/save.json", tests);
   console.log("Succesful save");
 } catch (error) {
   console.log("Failed save");
