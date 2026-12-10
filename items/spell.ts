@@ -8,4 +8,7 @@ class Spell extends Weapon{
         this.manaCost=manaCost;
     }
 
+    public getManaCost() : number {return this.manaCost};
+    public setManaCost(manaCost:number) : void {this.manaCost=manaCost};
+
 }

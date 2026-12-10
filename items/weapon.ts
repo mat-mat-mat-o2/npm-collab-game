@@ -11,5 +11,13 @@ export class Weapon extends Item{
         this.range=range;
         this.atkSpeed=atkSPeed;
     }
+    public getWeaponDmg() : number {return this.weaponDmg};
+    public setWeaponDmg(weaponDmg:number) : void {this.weaponDmg=weaponDmg};
+
+    public getAtkSpeed() : number {return this.atkSpeed};
+    public setAtkSpeed(atkSpeed:number) : void {this.atkSpeed=atkSpeed};
+
+    public getRange() : number {return this.range};
+    public setRange(range:number) : void {this.range=range};
 }
 

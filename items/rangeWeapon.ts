@@ -9,4 +9,11 @@ class RangedWeapon extends Weapon{
         this.ammoType=ammoType;
         this.ammoCost=ammoCost;
     }
+
+    public getAmmoType() : string {return this.ammoType};
+    public setAmmoType(ammoType:string) : void {this.ammoType=ammoType};
+
+    public getAmmoCost() : number {return this.ammoCost};
+    public setAmmoCost(ammoCost:number) : void {this.ammoCost=ammoCost};
+    
 }
