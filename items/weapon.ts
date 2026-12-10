@@ -1,6 +1,6 @@
 import {Item} from "./item.ts";
 
-class Weapon extends Item{
+export class Weapon extends Item{
     private addDmg:number;
     
     constructor(id:number, name:string, addDmg:number){
