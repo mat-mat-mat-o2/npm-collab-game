@@ -1,35 +1,39 @@
-import { petla } from './terminal.ts';
-import type { Ekran } from './terminal.ts';
 import { Armor } from "./entities/armor.ts";
 import { Creature } from "./entities/creature.ts";
 import { SPECIAL } from "./entities/special.ts";
 import {  Weapon } from "./items/weapon.ts";
 import { rl } from "./utility/rl.ts";
+import { loop } from './terminal.ts';
+import type { Screen } from './terminal.ts';
 
-type Lokacja = 'nabrzeże' | 'podnóże';
-let gdzie: Lokacja = 'nabrzeże';
+type Location = 'nabrzeże' | 'podnóże';
+let where: Location = 'nabrzeże';
 const PZ = 8;
 
-function ekran(): Ekran 
-{
-  if (gdzie === 'nabrzeże') 
+async function main(){
+  function screen(): Screen 
   {
+    if (where === 'nabrzeże') 
+    {
+      return {
+        header: `PORT / Nabrzeże   |   PŻ ${PZ}/${PZ}`,
+        description: ['Przy pomoście czeka latarnik. Obok niego stoi skrzynia.'],
+        goal: 'Cel: porozmawiaj z miejscowym NPC.',
+        options: [{ lyrics: 'Idź: Podnóże', action: () => { where = 'podnóże'; } }],
+      };
+    }
+
     return {
-      naglowek: `PORT / Nabrzeże   |   PŻ ${PZ}/${PZ}`,
-      opis: ['Przy pomoście czeka latarnik. Obok niego stoi skrzynia.'],
-      cel: 'Cel: porozmawiaj z miejscowym NPC.',
-      opcje: [{ tekst: 'Idź: Podnóże', akcja: () => { gdzie = 'podnóże'; } }],
+      header: `PORT / Podnóże   |   PŻ ${PZ}/${PZ}`,
+      description: ['Mokre stopnie znikają w górze.'],
+      options: [{ lyrics: 'Idź: Nabrzeże', action: () => { where = 'nabrzeże'; } }],
     };
   }
 
-  return {
-    naglowek: `PORT / Podnóże   |   PŻ ${PZ}/${PZ}`,
-    opis: ['Mokre stopnie znikają w górze.'],
-    opcje: [{ tekst: 'Idź: Nabrzeże', akcja: () => { gdzie = 'nabrzeże'; } }],
-  };
+  await loop(screen, { title: 'Latarnia na Mewiej Wyspie' });
 }
 
-await petla(ekran, { tytul: 'Latarnia na Mewiej Wyspie' });
+main();
 
 let PlayerSpecial:SPECIAL=new SPECIAL(1,1,1,1,1,1,1);
 let PlayerWeapon:Weapon=new Weapon(0,"Sword",5,5,5);
