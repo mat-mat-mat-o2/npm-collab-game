@@ -8,6 +8,7 @@ export class Creature{
     private id:number;
     private name:string;
     private sex:string;
+    
     private hp:number;
     private dmg:number;
     private mana:number;
