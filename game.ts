@@ -25,7 +25,7 @@ function createPlayer(name: string, sex: string): Creature
   return new Creature(
     0, name, sex, MAX_HP, 1, 8, 0,
     new SPECIAL(1, 1, 1, 1, 1, 1, 1),
-    new Weapon(0, 'Sword', 5, 5, 5),
+    new Weapon(0, 'Sword', 1,5, 5, 5,"MELEE"),
     new Armor(0, 'Nothing', 5),
   );
 }
@@ -65,7 +65,7 @@ function screen(player: Creature): Screen
     const description = ['Przy pomoście czeka latarnik. Obok niego stoi skrzynia.'];
     if (chestOpened && !chestJustOpened) description.push('Skrzynia po rękawicach jest pusta.');
 
-    const options: Options[] = [{ lyrics: 'Porozmawiaj: Latarnik', action: () => 'Latarnik: (rozmowa będzie w następnym kroku)' },];
+    const options: Options[] = [{ lyrics: 'Porozmawiaj: Latarnik', action: () => 'Latarnik: Lampa zgasła. Mam do ciebie dwie prośby. Pozbądź się kraba, który zajął magazyn. Gdy odzyskasz kryształ, zanieś go na szczyt i uruchom lampę. Za każdą wykonaną pracę odbierzesz tu nagrodę.' },];
     if (!chestOpened)
     {
       options.push({
@@ -74,7 +74,7 @@ function screen(player: Creature): Screen
         {
           chestOpened = true;
           chestJustOpened = true;
-          return 'W skrzyni znajdujesz parę grubych rękawic portowych.';
+          return 'W skrzyni znajdujesz parę grubych rękawic portowych. Teraz możesz pewniej chwycić przeciwnika.';
         },
       });
     }
@@ -93,7 +93,7 @@ function screen(player: Creature): Screen
   {
     return {
       header: `PORT / Magazyn   |   ${hp}`,
-      description: ['Na półce nad mokrymi sieciami widać uchwyt na kryształ.'],
+      description: ['Między dwoma stosami sieci coś zazgrzytało. Krab przesuwa szczypce po posadzce. Spod jego pancerza prześwituje błękitne światło.'],
       options: [{ lyrics: 'Idź: Nabrzeże', action: goTo('nabrzeże') }],
     };
   }

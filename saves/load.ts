@@ -5,7 +5,7 @@ interface Test {
     name: string;
 }
 
-async function getData() {
+export async function load(): Promise<{data: Test[] | null, message: string}> {
     try {
         const json = await readFile("./saves/save.json", "utf-8");
         const data: Test[] = JSON.parse(json);
@@ -15,26 +15,20 @@ async function getData() {
         }
 
         data.forEach((item) => {
-        if(typeof item.id != "number" || typeof item.name != "number") {
+        if(typeof item.id != "number" || typeof item.name != "string") {
             throw new Error("Invalid data type")
         }
         })
-        
-        console.log(data);
-        return data;
-    } catch (error) {
-        if(typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") {
-            console.log("No save has been made")
-        } else if (typeof error === "object" && error !== null && "message" in error) {
-            console.log(error.message);
-        }
-        throw error;
-    }
-}
 
-try {
-    await getData();
-    console.log("Succesful load");
-} catch (error) {
-    console.log("Failed load");
+        return {data: data, message: "Succesful load"};
+    } catch (error) {
+        let message: string ="";
+        if(typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") {
+            message = "No save has been made\n";
+        } else if (typeof error === "object" && error !== null && "message" in error) {
+            message = `${error.message}\n`;
+        }
+        message += "Failed load";
+        return {data: null, message: message};
+    }
 }
