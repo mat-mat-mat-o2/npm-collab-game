@@ -25,7 +25,7 @@ function createPlayer(name: string, sex: string): Creature
   return new Creature(
     0, name, sex, MAX_HP, 1, 8, 0,
     new SPECIAL(1, 1, 1, 1, 1, 1, 1),
-    new Weapon(0, 'Sword', 5, 5, 5),
+    new Weapon(0, 'Sword', 1,5, 5, 5,"MELEE"),
     new Armor(0, 'Nothing', 5),
   );
 }
