@@ -1,90 +1,92 @@
 import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 
-export type Opcja = { tekst: string; akcja: () => string | void };
-export type Ekran = { naglowek: string; opis: string[]; cel?: string; opcje: Opcja[]; };
-export type Skroty = Record<string, () => string | void>;
-export type Wybor = | { typ: 'numer'; numer: number } | { typ: 'skrot'; klawisz: string } | { typ: 'blad'; powod: string };
+export type Options = { lyrics: string; action: () => string | void };
+export type Screen = { header: string; description: string[]; goal?: string; options: Options[]; };
+export type Shortcut = Record<string, () => string | void>;
+export type Choice = | { type: 'number'; number: number } | { type: 'shortcut'; key: string } | { type: 'error'; reason: string };
 
-const SKROTY = ['i', 'z', 's', 'w', 'q'];
-const LEGENDA = '[i] Postać i plecak   [z] Zadania   [s] Zapisz   [w] Wczytaj   [q] Wyjdź';
+type Settings = { title?: string; shortcuts?: Shortcut };
 
-export function interpretuj(linia: string, liczbaOpcji: number): Wybor 
+const SHORTCUTS = ['i', 'z', 's', 'w', 'q'];
+const LEGEND = '[i] Postać i plecak   [z] Zadania   [s] Zapisz   [w] Wczytaj   [q] Wyjdź';
+
+export function interpret(line: string, number_of_options: number): Choice
 {
-  const t = linia.trim().toLowerCase();
-  if (t === '') return { typ: 'blad', powod: 'Wpisz numer opcji albo skrót.' };
-  if (SKROTY.includes(t)) return { typ: 'skrot', klawisz: t };
-  if (!/^\d+$/.test(t)) return { typ: 'blad', powod: `„${t}” to nie numer ani skrót.` };
+  const t = line.trim().toLowerCase();
 
-  const numer = Number(t);
+  if (t === '') return { type: 'error', reason: 'Wpisz numer opcji albo skrót.' };
+  if (SHORTCUTS.includes(t)) return { type: 'shortcut', key: t };
+  if (!/^\d+$/.test(t)) return { type: 'error', reason: `„${t}” to nie numer ani skrót.` };
 
-  if (numer < 1 || numer > liczbaOpcji) 
+  const number = Number(t);
+
+  if (number < 1 || number > number_of_options)
   {
-    return { typ: 'blad', powod: `Wybierz numer od 1 do ${liczbaOpcji}.` };
+    return { type: 'error', reason: `Wybierz numer od 1 do ${number_of_options}.` };
   }
-  return { typ: 'numer', numer };
+  return { type: 'number', number };
 }
 
-function pokaz(ekran: Ekran, komunikat?: string): void 
+function show(screen: Screen, message?: string): void
 {
-  if (komunikat) console.log(`${komunikat}\n`);
-  console.log(ekran.naglowek);
+  if (message) console.log(`${message}\n`);
+  console.log(screen.header);
 
-  for (const linia of ekran.opis) console.log(linia);
-  if (ekran.cel) console.log(ekran.cel);
-  ekran.opcje.forEach((o, i) => console.log(`${i + 1}. ${o.tekst}`));
-  console.log(LEGENDA);
+  for (const line of screen.description) console.log(line);
+  if (screen.goal) console.log(screen.goal);
+  screen.options.forEach((option, i) => console.log(`${i + 1}. ${option.lyrics}`));
+  console.log(LEGEND);
 }
 
-type Ustawienia = { tytul?: string; skroty?: Skroty };
-
-function obsluzWpis(linia: string, ekran: Ekran, skroty: Skroty): { koniec: boolean; komunikat?: string } 
+function handleInput(line: string, screen: Screen, shortcuts: Shortcut): { quit: boolean; message?: string }
 {
-  const wybor = interpretuj(linia, ekran.opcje.length);
+  const choice = interpret(line, screen.options.length);
 
-  if (wybor.typ === 'blad') 
+  switch (choice.type)
   {
-    return { koniec: false, komunikat: wybor.powod };
-  }
+    case 'error':
+      return { quit: false, message: choice.reason };
 
-  if (wybor.typ === 'numer') 
-  {
-    const komunikat = ekran.opcje[wybor.numer - 1].akcja();
-    return { koniec: false, komunikat: komunikat || undefined };
-  }
+    case 'number':
+    {
+      const message = screen.options[choice.number - 1].action();
+      return { quit: false, message: message || undefined };
+    }
 
-  if (wybor.klawisz === 'q') 
-  {
-    return { koniec: true };
+    case 'shortcut':
+      switch (choice.key)
+      {
+        case 'q':
+          return { quit: true };
+        
+        default:
+        {
+          const handler = shortcuts[choice.key] ?? (() => 'Ta komenda będzie dostępna później.');
+          return { quit: false, message: handler() || undefined };
+        }
+      }
   }
-  const obsluga = skroty[wybor.klawisz];
-
-  if (!obsluga) 
-  {
-    return { koniec: false, komunikat: 'Ta komenda będzie dostępna później.' };
-  }
-
-  return { koniec: false, komunikat: obsluga() || undefined };
 }
 
-export async function petla(budujEkran: () => Ekran, ustawienia: Ustawienia = {}): Promise<void> 
+export async function loop(buildScreen: () => Screen, settings: Settings = {}): Promise<void>
 {
   const rl = createInterface({ input: stdin, output: stdout });
   rl.setPrompt('> ');
 
-  if (ustawienia.tytul) console.log(`${ustawienia.tytul}\n`);
-  let ekran = budujEkran();
-  pokaz(ekran);
+  if (settings.title) console.log(`${settings.title}\n`);
+  let screen = buildScreen();
+  show(screen);
   rl.prompt();
 
-  for await (const linia of rl) 
+  for await (const line of rl)
   {
-    const wynik = obsluzWpis(linia, ekran, ustawienia.skroty ?? {});
-    if (wynik.koniec) break;
+    const result = handleInput(line, screen, settings.shortcuts ?? {});
+    if (result.quit) break;
 
-    ekran = budujEkran();
+    screen = buildScreen();
     console.log();
-    pokaz(ekran, wynik.komunikat);
+    show(screen, result.message);
     rl.prompt();
   }
 

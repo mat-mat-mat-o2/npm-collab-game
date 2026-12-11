@@ -9,7 +9,9 @@
   "scripts": {
     "start": "node game.ts",
     "check": "tsc --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "test_save": "node saves/save.ts",
+    "test_load": "node saves/load.ts"
   },
   "repository": {
     "type": "module",
