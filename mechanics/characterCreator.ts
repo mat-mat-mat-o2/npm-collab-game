@@ -29,7 +29,7 @@ let NothingArmor:Armor=new Armor(0,'Nothing',0);
 
 let Player:Creature=new Creature(0,name,sex,8,1,8,0,PlayerSpecial,NothingWeapon,NothingArmor); // TUUUUUUUUUU MACIE PLAYERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
-function SPECIALInput(){
+async function SPECIALInput(){
     let additionOption:number=0;
     let playerOption:string="O";
     console.log("-------------------------");
@@ -44,11 +44,11 @@ function SPECIALInput(){
     console.log("Luck : " +(Player.getSPECIAL().getLuck()));
     console.log("-------------------------");
     while(additionOption==0){
-        playerOption=String(rl.question("Podaj czy chcesz dodać punkt umiejętności czy odjąć (+ / -)") );
+        playerOption=String(await rl.question("Podaj czy chcesz dodać punkt umiejętności czy odjąć (+ / -)")) ;
         if(playerOption=="+") additionOption=1;
         if(playerOption=="-") additionOption=-1;
     }
-    playerOption=String(rl.question("Podaj umiejętność (S / P / E / C / I / A / L)"));
+    playerOption=String(await rl.question("Podaj umiejętność (S / P / E / C / I / A / L)"));
     switch(playerOption){
         case "S":{
             if(Player.getSPECIAL().getStrength()<=5){
@@ -56,8 +56,11 @@ function SPECIALInput(){
                     Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()+1)
                     avaiblePoints--;
                 }
-                else console.log("Niewystarczająco punktów, mano.");
-                if(Player.getSPECIAL().getStrength() >=1 && additionOption==-1) Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()-11)
+                else if(avaiblePoints<1) console.log("Niewystarczająco punktów, mano.");
+                if(Player.getSPECIAL().getStrength() >=1 && additionOption==-1) {
+                    Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()-1);
+                    avaiblePoints++;
+                }
                 else console.log("Bruh, chcesz mieć umiejętność na minusie??? Sucks to be ya'.");
             }
             if(Player.getSPECIAL().getStrength()>5){
@@ -65,8 +68,11 @@ function SPECIALInput(){
                     Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()+1);
                     avaiblePoints-=2;
                 } 
-                else console.log("Niewystarczająco punktów, mano.");
-                if(Player.getSPECIAL().getStrength() >=1 && additionOption==-1) Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()-11)
+                else if(avaiblePoints<2)console.log("Niewystarczająco punktów, mano.");
+                if(Player.getSPECIAL().getStrength() >=1 && additionOption==-1) {
+                    Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()-1);
+                    avaiblePoints+=2;
+                }
                 else console.log("Bruh, chcesz mieć umiejętność na minusie??? Sucks to be ya'.");
             }
             break;
@@ -80,7 +86,7 @@ function SPECIALInput(){
 let proceed:string="N";
 
 while(proceed!="T"){
-    SPECIALInput();
+    await SPECIALInput();
     proceed=String(rl.question("Skończyłeś dysponować punktami? (T)")) ;
 }
 
