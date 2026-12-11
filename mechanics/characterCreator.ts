@@ -138,7 +138,7 @@ async function SPECIALInput(){
         }
     }
 
-async function createCharacter(){
+export async function createCharacter(){
     name=await acceptation(name,"Podaj imię : ");
     sex=await acceptation(sex,"Podaj swój sex: ");
 
@@ -154,7 +154,3 @@ async function createCharacter(){
         proceed = proceed.toUpperCase();
     }
 }
-
-await createCharacter();
-
-rl.close();
