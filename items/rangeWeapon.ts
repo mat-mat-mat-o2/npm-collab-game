@@ -1,11 +1,11 @@
-import { Weapon } from "./weapon.ts";
+import { Weapon, weaponType } from "./weapon.ts";
 
 class RangedWeapon extends Weapon{
     private ammoType:string;
     private ammoCost:number;
 
-    constructor(id:number, name:string, weaponDmg:number, range:number, atkSPeed:number, ammoType:string, ammoCost:number){
-        super(id, name, weaponDmg, range, atkSPeed);
+    constructor(id:number, name:string, amount:number, weaponDmg:number, range:number, atkSPeed:number, ammoType:string, wpnType:weaponType, ammoCost:number){
+        super(id, name, amount, weaponDmg, range, atkSPeed, wpnType);
         this.ammoType=ammoType;
         this.ammoCost=ammoCost;
     }

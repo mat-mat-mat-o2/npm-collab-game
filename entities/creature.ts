@@ -1,5 +1,6 @@
 import { Armor} from "./armor.ts";
 import { SPECIAL } from "./special.ts";
+import {Weapon} from "../items/weapon.ts";
 
 //Jetbrains mono
 
@@ -15,10 +16,10 @@ export class Creature{
     
     private SPECIAL:SPECIAL;
 
-    private inHand:string;
+    private inHand:Weapon;
     private armorSet: Armor;
 
-    constructor(id:number,name:string,sex:string,hp:number,dmg:number,mana:number,defense:number,SPECIAL:SPECIAL,inHand:string,armorSet:Armor){
+    constructor(id:number,name:string,sex:string,hp:number,dmg:number,mana:number,defense:number,SPECIAL:SPECIAL,inHand:Weapon,armorSet:Armor){
         this.id=id;
         this.name=name;
         this.sex=sex;
@@ -59,8 +60,8 @@ export class Creature{
    public getSPECIAL() : SPECIAL {return this.SPECIAL};
     public setSPECIAL(special:SPECIAL) : void {this.SPECIAL=special};
 
-    public getInHand() : string {return this.inHand};
-    public setInHand(inHand:string) : void {this.inHand=inHand};
+    public getInHand() : Weapon {return this.inHand};
+    public setInHand(inHand:Weapon) : void {this.inHand=inHand};
 
     public getArmorSet() :  Armor {return this.armorSet};
     public setArmorSet(armorSet:Armor) : void {this.armorSet=armorSet};

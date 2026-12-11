@@ -2,32 +2,32 @@
 
 import { Item } from "./item.ts";
 
-export type mixtureType="HEAL" | "POISON" | "CLEAR" | "DAMAGE" | "STRENGTH" | "WEAKNESS";
-export type EffectDuration = "INSTANT" | "OVER_TIME";
+export type MixtureType="HEAL" | "POISON" | "CLEAR" | "DAMAGE" | "STRENGTH" | "WEAKNESS";
+export type EffectDurationType = "INSTANT" | "OVER_TIME";
 
 class Potion extends Item{
     
-    private potionType:mixtureType;
+    private potionType:MixtureType;
     private potionValue:number;
-    private durationType: EffectDuration;
+    private durationType: EffectDurationType;
     private remainingRounds: number;
 
-    constructor(id:number, name:string, potionType:mixtureType, potionValue: number, durationType: EffectDuration = "INSTANT", remainingRounds: number = 1){
-        super(id, name);
+    constructor(id:number, name:string, amount:number, potionType:MixtureType, potionValue: number, durationType: EffectDurationType = "INSTANT", remainingRounds: number = 1){
+        super(id, name, amount);
         this.potionType=potionType;
         this.potionValue=potionValue;
         this.durationType=durationType;
         this.remainingRounds=remainingRounds;
     }
 
-    public getType() : mixtureType {return this.potionType}
-    public setType(potionType:mixtureType) : void {this.potionType=potionType}
+    public getType() : MixtureType {return this.potionType}
+    public setType(potionType:MixtureType) : void {this.potionType=potionType}
 
     public getPotionValue() : number {return this.potionValue}
     public setPotionValue(potionValue:number) : void {this.potionValue=potionValue}
 
-    public getDurationType(): EffectDuration { return this.durationType }
-    public setDurationType(durationType: EffectDuration): void { this.durationType = durationType }
+    public getDurationType(): EffectDurationType { return this.durationType }
+    public setDurationType(durationType: EffectDurationType): void { this.durationType = durationType }
 
     public getRemainingRounds(): number { return this.remainingRounds; }
     public setRemainingRounds(remainingRounds: number): void { this.remainingRounds = remainingRounds }

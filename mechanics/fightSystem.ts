@@ -1,6 +1,12 @@
-export type combatActionType = 'ATTACK' | 'ITEM' | 'RUN';
+//WIP
+import {Player} from "./characterCreator.ts";
+export type CombatActionType = 'ATTACK' | 'ITEM' | 'RUN';
 
-function combat(): boolean
-{
-    return false;
-}
+// function combat(Player): boolean
+// {
+
+
+//     return false;
+// }
+
+// function shoot()

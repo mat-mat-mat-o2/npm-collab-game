@@ -14,9 +14,9 @@ class Accessories extends Item{
     private addLuck?:number;
     private addAtkSpd?:number;
 
-    constructor(id:number, name:string, addHp:number, addMana:number, addDefense:number, addStrength:number, addPerception:number, addEndurance:number, addCharisma:number, addIntelligence:number, addAgility:number, addLuck:number, addAtkSpd:number)
+    constructor(id:number, name:string, amount:number, addHp:number, addMana:number, addDefense:number, addStrength:number, addPerception:number, addEndurance:number, addCharisma:number, addIntelligence:number, addAgility:number, addLuck:number, addAtkSpd:number)
     {
-        super(id, name);
+        super(id, name, amount);
         this.addHp=addHp;
         this.addMana=addMana;
         this.addDefense=addDefense;
