@@ -9,10 +9,10 @@ let sex:string="";
 let avaiblePoints=25;
 
 let PlayerSpecial:SPECIAL=new SPECIAL(1,1,1,1,1,1,1);
-let NothingWeapon:Weapon=new Weapon(0,"Noting",1,1,1);
+let NothingWeapon:Weapon=new Weapon(0,"Noting",1,1,1,1,"MELEE");
 let NothingArmor:Armor=new Armor(0,'Nothing',0);
 
-let Player:Creature=new Creature(0,"","",8,1,8,0,PlayerSpecial,NothingWeapon,NothingArmor); // TUUUUUUUUUU MACIE PLAYERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+export let Player:Creature=new Creature(0,name,sex,8,1,8,0,PlayerSpecial,NothingWeapon,NothingArmor); // TUUUUUUUUUU MACIE PLAYERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 async function acceptation(value:string,question:string) : Promise<string>{
     let acceptance:boolean=false;

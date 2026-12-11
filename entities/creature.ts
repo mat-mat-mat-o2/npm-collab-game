@@ -1,6 +1,6 @@
-import { Weapon } from "../items/weapon.ts";
 import { Armor} from "./armor.ts";
 import { SPECIAL } from "./special.ts";
+import {Weapon} from "../items/weapon.ts";
 
 //Jetbrains mono
 
@@ -55,13 +55,13 @@ export class Creature{
     public setMana(mana:number) : void {this.mana=mana};
 
     public getDef() : number {return this.defense};
-    public setDef(defense:number) : void {this.defense=defense};
+    public setDef(defense:number) : void {this.defense=this.defense};
 
    public getSPECIAL() : SPECIAL {return this.SPECIAL};
     public setSPECIAL(special:SPECIAL) : void {this.SPECIAL=special};
 
-    public getInHand() : Weapon{return this.inHand};
-    public setInHand(inHand: Weapon) : void {this.inHand=inHand};
+    public getInHand() : Weapon {return this.inHand};
+    public setInHand(inHand:Weapon) : void {this.inHand=inHand};
 
     public getArmorSet() :  Armor {return this.armorSet};
     public setArmorSet(armorSet:Armor) : void {this.armorSet=armorSet};

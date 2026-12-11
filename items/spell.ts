@@ -1,34 +1,28 @@
-import { Weapon } from "./weapon.ts";
+import { Weapon, weaponType } from "./weapon.ts";
+import { EffectDurationType } from "./potions.ts";
+
+export type Effect={
+    effectName:string;
+    effectDmg:number;
+    effectDurationType:EffectDurationType;
+    effectDuration:number;
+    effectChance:number;
+}
 
 class Spell extends Weapon{
     private manaCost:number;
-    private effectName:string;
-    private effectDmg:number;
-    private effectDutarion:number;
-    private effectChance:number;
+    private effect?:Effect;
 
-    constructor(id:number, name:string, weaponDmg:number, range:number, manaCost:number, atkSPeed:number, effectName:string, effectDmg:number, effectDuration:number, effectChance:number){
-        super(id, name, weaponDmg, range, atkSPeed);
+    constructor(id:number, name:string, amount:number, weaponDmg:number, range:number, manaCost:number, atkSPeed:number, wpnType:weaponType, effect:Effect){
+        super(id, name, amount, weaponDmg, range, atkSPeed, wpnType);
         this.manaCost=manaCost;
-        this.effectName=effectName;
-        this.effectDmg=effectDmg;
-        this.effectDutarion=effectDuration;
-        this.effectChance=effectChance;
+        this.effect=effect;
     }
 
-    public getManaCost() : number {return this.manaCost};
-    public setManaCost(manaCost:number) : void {this.manaCost=manaCost};
+    public getManaCost() : number {return this.manaCost}
+    public setManaCost(manaCost:number) : void {this.manaCost=manaCost}
 
-    public getEffectName() : string {return this.effectName};
-    public setEffectName(effectName:string) : void {this.effectName=effectName};
-
-    public getEffectDmg() : number {return this.effectDmg};
-    public setEffectDmg(effectDmg:number) : void {this.effectDmg=effectDmg};
-
-    public getEffectDutarion() : number {return this.effectDutarion};
-    public setEffectDutarion(effectDutarion:number) : void {this.effectDutarion=effectDutarion};
-
-    public getEffectChance() : number {return this.effectChance};
-    public setEffectChance(effectChance:number) : void {this.effectChance=effectChance};
+    public getEffect() : Effect | undefined {return this.effect}
+    public setEffect(effect:Effect) : void {this.effect=effect}
 
 }
