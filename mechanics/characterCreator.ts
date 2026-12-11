@@ -57,23 +57,23 @@ async function SPECIALInput(){
                     avaiblePoints--;
                 }
                 else if(avaiblePoints<1) console.log("Niewystarczająco punktów, mano.");
-                if(Player.getSPECIAL().getStrength() >=1 && additionOption==-1) {
+                else if(Player.getSPECIAL().getStrength() >1 && additionOption==-1) {
                     Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()-1);
                     avaiblePoints++;
                 }
                 else console.log("Bruh, chcesz mieć umiejętność na minusie??? Sucks to be ya'.");
             }
             if(Player.getSPECIAL().getStrength()>5){
-                if(additionOption==1 && avaiblePoints>=2){
+                if(Player.getSPECIAL().getStrength()==10) console.log("Woah brudda, 10 to jest maximum ile możesz mieć punktów w umiejętności")
+                else if(additionOption==1 && avaiblePoints>=2){
                     Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()+1);
                     avaiblePoints-=2;
                 } 
                 else if(avaiblePoints<2)console.log("Niewystarczająco punktów, mano.");
-                if(Player.getSPECIAL().getStrength() >=1 && additionOption==-1) {
+                else if(additionOption==-1) {
                     Player.getSPECIAL().setStrength(Player.getSPECIAL().getStrength()-1);
                     avaiblePoints+=2;
                 }
-                else console.log("Bruh, chcesz mieć umiejętność na minusie??? Sucks to be ya'.");
             }
             break;
         }
@@ -87,7 +87,7 @@ let proceed:string="N";
 
 while(proceed!="T"){
     await SPECIALInput();
-    proceed=String(rl.question("Skończyłeś dysponować punktami? (T)")) ;
+    proceed=String(await rl.question("Skończyłeś dysponować punktami? (T)")) ;
 }
 
 let PlayerJSON=JSON.stringify(Player);
