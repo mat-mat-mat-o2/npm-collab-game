@@ -1,4 +1,3 @@
-import { Weapon } from "../items/weapon.ts";
 import { Armor} from "./armor.ts";
 import { SPECIAL } from "./special.ts";
 
@@ -15,10 +14,10 @@ export class Creature{
     
     private SPECIAL:SPECIAL;
 
-    private inHand:Weapon;
+    private inHand:string;
     private armorSet: Armor;
 
-    constructor(id:number,name:string,sex:string,hp:number,dmg:number,mana:number,defense:number,SPECIAL:SPECIAL,inHand:Weapon,armorSet:Armor){
+    constructor(id:number,name:string,sex:string,hp:number,dmg:number,mana:number,defense:number,SPECIAL:SPECIAL,inHand:string,armorSet:Armor){
         this.id=id;
         this.name=name;
         this.sex=sex;
@@ -54,13 +53,13 @@ export class Creature{
     public setMana(mana:number) : void {this.mana=mana};
 
     public getDef() : number {return this.defense};
-    public setDef(defense:number) : void {this.defense=defense};
+    public setDef(defense:number) : void {this.defense=this.defense};
 
    public getSPECIAL() : SPECIAL {return this.SPECIAL};
     public setSPECIAL(special:SPECIAL) : void {this.SPECIAL=special};
 
-    public getInHand() : Weapon{return this.inHand};
-    public setInHand(inHand: Weapon) : void {this.inHand=inHand};
+    public getInHand() : string {return this.inHand};
+    public setInHand(inHand:string) : void {this.inHand=inHand};
 
     public getArmorSet() :  Armor {return this.armorSet};
     public setArmorSet(armorSet:Armor) : void {this.armorSet=armorSet};

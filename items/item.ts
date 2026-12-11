@@ -8,10 +8,10 @@ export class Item{
         this.name=name;
     }
 
-    public getId() : number {return this.id};
-    public setId(id:number) : void {this.id=id};
+    public getId() : number {return this.id}
+    public setId(id:number) : void {this.id=id}
 
-    public getName() : string {return this.name};
-    public setName(name:string) : void {this.name=name};
+    public getName() : string {return this.name}
+    public setName(name:string) : void {this.name=name}
 
 }
