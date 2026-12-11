@@ -5,29 +5,17 @@ interface Test {
   name: string;
 }
 
-async function saveJson(data: Test[]): Promise<void> {
+export async function save(data: Test[]): Promise<string> {
   try {
     const json = JSON.stringify(data, null, 2);
     await writeFile("./saves/save.json", json, "utf-8");
+    return "Succesful save";
   } catch (error) {
-    console.error(error);
-    throw error;
+    let message: string = "";
+    if (typeof error === "object" && error !== null && "message" in error) {
+      message += `${error.message}\n`;
+    }
+    message += "Failed save";
+    return message;
   }
-}
-
-const tests: Test[] = [
-  {
-    id: 1,
-    name: "test1",
-  },
-  {
-    id: 2,
-    name: "test2",
-  },
-];
-try {
-  await saveJson(tests);
-  console.log("Succesful save");
-} catch (error) {
-  console.log("Failed save");
 }

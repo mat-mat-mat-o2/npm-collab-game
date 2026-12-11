@@ -1,4 +1,17 @@
 import { rl } from './utility/rl.ts';
+import { save } from './saves/save.ts';
+import { load } from './saves/load.ts';
+
+// TEST DATA for save/load
+interface Test {
+  id: number;
+  name: string;
+}
+const tests: Test[] = [
+  { id: 1, name: "test1", },
+  { id: 2, name: "test2", },
+];
+// TEST DATA
 
 type Reply = string | void;
 
@@ -66,6 +79,16 @@ async function handleInput(line: string, screen: Screen, shortcuts: Shortcut): P
     case 'shortcut':
       switch (choice.key)
       {
+        case 's':
+          return { quit: false, message: await save(tests) }
+
+        case 'w':
+          const cos = await load();
+          if(cos.data != null) {
+            console.log(cos.data);
+          }
+          return {quit: false, message: cos.message };
+
         case 'q':
           return { quit: true };
 
